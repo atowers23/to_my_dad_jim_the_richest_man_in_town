@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect width="512" height="512" fill="#0f3d2e"/>
+  <g fill="#fff" opacity=".14"><circle cx="70" cy="80" r="9"/><circle cx="440" cy="110" r="7"/><circle cx="410" cy="430" r="9"/><circle cx="90" cy="420" r="6"/></g>
+  <!-- antenna -->
+  <g stroke="#f6f1e4" stroke-width="14" stroke-linecap="round"><line x1="256" y1="150" x2="200" y2="96"/><line x1="256" y1="150" x2="318" y2="92"/></g>
+  <!-- TV body -->
+  <rect x="104" y="146" width="304" height="226" rx="38" fill="#f6f1e4"/>
+  <rect x="132" y="172" width="248" height="174" rx="24" fill="#17242c"/>
+  <rect x="132" y="172" width="248" height="70" rx="24" fill="#2a3b45" opacity=".6"/>
+  <!-- legs -->
+  <g stroke="#f6f1e4" stroke-width="16" stroke-linecap="round"><line x1="168" y1="372" x2="150" y2="408"/><line x1="344" y1="372" x2="362" y2="408"/></g>
+  <!-- gold star -->
+  <path transform="translate(256 260)" fill="#f5c518" d="M0,-66 L19,-24 L64,-21 L30,9 L40,54 L0,30 L-40,54 L-30,9 L-64,-21 L-19,-24 Z"/>
+</svg>
