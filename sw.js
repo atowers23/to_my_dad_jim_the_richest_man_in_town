@@ -1,6 +1,6 @@
 // Keeps the app working offline. data.json is fetched fresh when online, cached copy used when offline.
-const CACHE='dsf-v4';
-const SHELL=['./','./index.html','./app.webmanifest','./icon-192.png','./icon-512.png','./cover.jpg'];
+const CACHE='dsf-v5';
+const SHELL=['./','./index.html','./app.webmanifest','./photo-icon-192.png','./photo-icon-512.png','./cover.jpg'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(SHELL)).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
 self.addEventListener('fetch',e=>{
