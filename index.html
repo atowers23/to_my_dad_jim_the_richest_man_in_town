@@ -28,6 +28,14 @@ button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{ou
 </head>
 <body>
 <style>
+#splash{position:fixed;inset:0;z-index:50;background:#120705;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:max(12px,env(safe-area-inset-top)) 12px max(18px,env(safe-area-inset-bottom));cursor:pointer;transition:opacity .35s ease}
+#splash.go{opacity:0;pointer-events:none}
+#splash img{max-width:100%;max-height:calc(100dvh - 90px);height:auto;border-radius:10px;box-shadow:0 18px 50px #000a}
+#splash .tap{color:#fff;font:700 18px/1 Archivo,system-ui,sans-serif;background:#ffffff1f;border:2px solid #ffffff55;border-radius:999px;padding:12px 22px;animation:pulse 1.6s ease-in-out infinite}
+@keyframes pulse{50%{opacity:.55}}
+</style>
+<div id="splash" role="button" tabindex="0" aria-label="Open Dad's Show Finder" hidden><img src="cover.jpg" alt="Dad's Show Finder, Christmas 2026 collector's edition cover"><div class="tap">Tap anywhere to start</div></div>
+<style>
 header{background:var(--green);color:#fff;padding:22px max(4vw,16px) 18px;position:relative;overflow:hidden}
 header .in{max-width:860px;margin:0 auto;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
 header h1{margin:0;font:800 clamp(30px,6vw,44px)/1.05 Archivo,sans-serif;flex:1 1 auto}
@@ -139,6 +147,11 @@ footer{color:var(--mute);font-size:14px;margin-top:28px;line-height:1.5}
 </div>
 
 <script>
+{const sp=document.getElementById('splash'),im=sp.querySelector('img');
+const go=()=>{if(sp.classList.contains('go'))return;sp.classList.add('go');setTimeout(()=>sp.remove(),400)};
+im.addEventListener('error',()=>sp.remove());
+sp.hidden=false;sp.focus({preventScroll:true});
+sp.addEventListener('click',go);sp.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '||e.key==='Escape'){e.preventDefault();go()}});}
 {
 const SV={netflix:['Netflix','#b20710'],prime:['Prime Video','#0a6fc2'],hulu:['Hulu','#11823b'],max:['HBO Max','#5a2ca0'],disney:['Disney+','#113ccf'],apple:['Apple TV','#1d1d1f'],peacock:['Peacock','#a8761a'],paramount:['Paramount+','#0047b3']};
 const DEF=['netflix','prime','hulu','max','apple','paramount'];
