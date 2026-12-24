@@ -1,6 +1,6 @@
 {
   "name": "Dad's Show Finder",
-  "short_name": "Show Finder",
+  "short_name": "Dad's Show Finder",
   "description": "The best-rated shows and movies on Dad's streaming services, sorted by IMDb rating.",
   "start_url": "./",
   "scope": "./",
