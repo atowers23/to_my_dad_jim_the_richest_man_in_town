@@ -114,7 +114,7 @@ footer{color:var(--mute);font-size:14px;margin-top:28px;line-height:1.5}
   <ol id="list"></ol>
   <div class="empty" id="empty" hidden></div>
   <div id="moreWrap" hidden style="text-align:center;margin-top:14px"><button type="button" id="moreBtn" class="act" style="margin:0 auto">Show more</button></div>
-  <footer>Ratings are from IMDb and were checked in December 2026. They move up and down a little over time. Streaming catalogs change every month, so a show or movie may come or go. Movies rotate faster than shows.</footer>
+  <footer>Ratings are from IMDb and were checked in <span id="upd">December 2026</span>. They move up and down a little over time. Streaming catalogs change every month, so a show or movie may come or go. Movies rotate faster than shows.</footer>
 </main>
 
 <style>
@@ -238,7 +238,7 @@ window.addEventListener('hashchange',()=>{if(location.hash==='#movies')setTab('m
 if('serviceWorker' in navigator&&location.protocol==='https:'){navigator.serviceWorker.register('sw.js').catch(()=>{})}
 chips();
 $('empty').hidden=false;$('empty').textContent='Loading shows and movies...';
-fetch('data.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}).then(data=>{build(data);ready=true;tabs();render()}).catch(()=>{$('empty').hidden=false;$('empty').textContent='Could not load the list. Check your internet connection and reopen the app.'});
+fetch('data.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}).then(data=>{build(data);ready=true;if(data.updated)$('upd').textContent=data.updated;tabs();render()}).catch(()=>{$('empty').hidden=false;$('empty').textContent='Could not load the list. Check your internet connection and reopen the app.'});
 }
 </script>
 </body>
