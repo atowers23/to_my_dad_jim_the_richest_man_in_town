@@ -154,7 +154,7 @@ sp.hidden=false;sp.focus({preventScroll:true});
 sp.addEventListener('click',go);sp.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '||e.key==='Escape'){e.preventDefault();go()}});}
 {
 const SV={netflix:['Netflix','#b20710'],prime:['Prime Video','#0a6fc2'],hulu:['Hulu','#11823b'],max:['HBO Max','#5a2ca0'],disney:['Disney+','#113ccf'],apple:['Apple TV','#1d1d1f'],peacock:['Peacock','#a8761a'],paramount:['Paramount+','#0047b3']};
-const DEF=['netflix','prime','hulu','max','apple','paramount'];
+const DEF=['netflix','prime','hulu','max','apple','paramount','disney'];
 // [title, IMDb rating, first year, genre, services]
 let D=[];
 const mk=d=>d.k==='m'?'m:'+d.t:d.t;
